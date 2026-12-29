@@ -826,11 +826,12 @@ def create_hotel(hotel: HotelCreate):
             detail="Hotel ID already exists or violates a database constraint"
         )
 
-    except mysql.connector.Error:
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to create hotel"
-        )
+    except mysql.connector.Error as e:
+       print("MYSQL HOTEL INSERT ERROR:", str(e))
+       raise HTTPException(
+        status_code=500,
+        detail="Unable to create hotel"
+    )
 
     finally:
         if cursor:
