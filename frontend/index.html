@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    const token = sessionStorage.getItem("staypoint_token");
+
+    if (!token) {
+        window.location.replace("login.html");
+    }
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayPoint | Hotel Management</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>StayPoint</h2>
+                <p>Hotel Management</p>
+            </div>
+
+ 
+<nav>
+    <p class="menu-heading">MAIN MENU</p>
+
+    <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+    <a href="#" class="nav-link" data-page="hotels">Hotels</a>
+    <a href="#" class="nav-link" data-page="rooms">Rooms</a>
+    <a href="#" class="nav-link" data-page="guests">Guests</a>
+    <a href="#" class="nav-link" data-page="bookings">Bookings</a>
+    <a href="#" class="nav-link" data-page="stays">Stays</a>
+    <a href="#" class="nav-link" data-page="staff">Staff</a>
+
+    <p class="menu-heading">ANALYTICS</p>
+    <a href="#" class="nav-link" data-page="reports">Reports</a>
+</nav>
+
+
+            <div class="sidebar-footer">
+                <p>StayPoint Management System</p>
+                <small>Version 1.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                    <p>Welcome to StayPoint Management System</p>
+                </div>
+
+                <div class="profile">
+                    <span>Admin</span>
+                    <button id="logoutButton" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
+                </div>
+            </header>
+
+             
+<!-- HOTELS PAGE -->
+
+<!-- HOTELS PAGE -->
+<section class="page-section" id="page-hotels" style="display: none;">
+    
+
+    <div class="section-heading">
+        <h2>Hotels Management</h2>
+        <p>View and manage all registered hotels.</p>
+    </div>
+
+    <div class="content-card">
+        <div class="table-header">
+    <h3>Hotel Records</h3>
+
+    <input
+        type="text"
+        id="hotelSearch"
+        placeholder="Search by hotel name or city..."
+    >
+
+
+    <button id="addHotelBtn" class="add-btn">
+        <i class="fa-solid fa-plus"></i>
+        Add Hotel
+    </button>
+<!-- ADD HOTEL FORM -->
+<div id="hotelFormContainer" class="form-container" style="display: none;">
+
+    <h3>Add New Hotel</h3>
+
+    <form id="hotelForm">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Hotel ID</label>
+                <input type="text" id="hotelId" placeholder="Example: H028" required>
+            </div>
+
+            <div>
+                <label>Hotel Name</label>
+                <input type="text" id="hotelName" placeholder="Enter hotel name" required>
+            </div>
+
+            <div>
+                <label>City</label>
+                <input type="text" id="hotelCity" placeholder="Enter city" required>
+            </div>
+
+            <div>
+                <label>Star Rating</label>
+                <input type="number" id="hotelRating" min="1" max="5" placeholder="1 to 5" required>
+            </div>
+
+            <div>
+                <label>Total Rooms</label>
+                <input type="number" id="hotelRooms" min="1" placeholder="Enter total rooms" required>
+            </div>
+
+            <div>
+                <label>Opened Date</label>
+                <input type="date" id="hotelDate" required>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="add-btn">Save Hotel</button>
+            <button type="button" id="cancelHotelBtn" class="cancel-btn">Cancel</button>
+        </div>
+
+    </form>
+
+</div>
+</div>
+
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hotel ID</th>
+                        <th>Hotel Name</th>
+                        <th>City</th>
+                        <th>Star Rating</th>
+                        <th>Total Rooms</th>
+                        <th>Opened Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hotelsTable">
+                    <tr>
+                        <td colspan="6">Loading hotels...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ROOMS PAGE -->
+
+<!-- ROOMS PAGE -->
+<section class="page-section" id="page-rooms" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Rooms Management</h2>
+        <p>View and manage all hotel rooms.</p>
+    </div>
+
+    <div class="content-card">
+
+        <div class="table-header">
+            <h3>Room Records</h3>
+
+            <input
+                type="text"
+                id="roomSearch"
+                placeholder="Search by Room ID or Hotel ID..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Room ID</th>
+                        <th>Hotel ID</th>
+                        <th>Room Type</th>
+                        <th>Floor</th>
+                        <th>Max Occupancy</th>
+                        <th>Price/Night</th>
+                        <th>Active</th>
+                    </tr>
+                </thead>
+
+                <tbody id="roomsTable">
+                    <tr>
+                        <td colspan="7">Loading rooms...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GUESTS PAGE -->
+
+<!-- GUESTS PAGE -->
+<section class="page-section" id="page-guests" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Guests Management</h2>
+        <p>View and manage all registered guests.</p>
+    </div>
+
+    <div class="content-card">
+
+        <div class="table-header">
+            <h3>Guest Records</h3>
+
+            <input
+                type="text"
+                id="guestSearch"
+                placeholder="Search by Guest ID or Name..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Guest ID</th>
+                        <th>Guest Name</th>
+                        <th>City</th>
+                        <th>Guest Type</th>
+                        <th>Preferred Room</th>
+                        <th>Loyalty Tier</th>
+                        <th>Account Since</th>
+                    </tr>
+                </thead>
+
+                <tbody id="guestsTable">
+                    <tr>
+                        <td colspan="7">Loading guests...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKINGS PAGE -->
+<!-- BOOKINGS PAGE -->
+<section class="page-section" id="page-bookings" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Bookings Management</h2>
+        <p>View and manage all hotel bookings.</p>
+    </div>
+
+    <div class="content-card">
+
+        <div class="table-header">
+            <h3>Booking Records</h3>
+
+            <input
+                type="text"
+                id="bookingSearch"
+                placeholder="Search by Booking ID, Guest ID or Hotel ID..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest ID</th>
+                        <th>Hotel ID</th>
+                        <th>Booking Date</th>
+                        <th>Room Type</th>
+                        <th>Channel</th>
+                        <th>Nights</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingsTable">
+                    <tr>
+                        <td colspan="8">Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STAYS PAGE -->
+<section class="page-section" id="page-stays" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Stays Management</h2>
+        <p>Track guest check-ins, check-outs and stay details.</p>
+    </div>
+
+    <div class="content-card">
+
+        <div class="table-header">
+            <h3>Stay Records</h3>
+
+            <input
+                type="text"
+                id="staySearch"
+                placeholder="Search by Stay ID, Booking ID or Room ID..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stay ID</th>
+                        <th>Booking ID</th>
+                        <th>Room ID</th>
+                        <th>Staff ID</th>
+                        <th>Check-in Date</th>
+                        <th>Check-out Date</th>
+                        <th>Status</th>
+                        <th>Nights Stayed</th>
+                        <th>Service Requests</th>
+                        <th>Duration (Hours)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="staysTable">
+                    <tr>
+                        <td colspan="10">Loading stays...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STAFF PAGE -->
+
+<section class="page-section" id="page-staff" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Staff Management</h2>
+        <p>View and manage hotel staff information.</p>
+    </div>
+
+    <div class="content-card">
+
+        <div class="table-header">
+            <h3>Staff Records</h3>
+
+            <input
+                type="text"
+                id="staffSearch"
+                placeholder="Search by Staff ID, Name or Department..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Staff ID</th>
+                        <th>Staff Name</th>
+                        <th>Hire Date</th>
+                        <th>Rating</th>
+                        <th>Department</th>
+                        <th>Active Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="staffTable">
+                    <tr>
+                        <td colspan="6">Loading staff...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REPORTS PAGE -->
+<section class="page-section" id="page-reports" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Reports & Analytics</h2>
+        <p>Analyze hotel performance and business insights.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Booking Performance</h3>
+        <p>Overview of bookings and revenue.</p>
+
+        <div class="chart-container">
+            <canvas id="reportBookingChart"></canvas>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h3>Hotel Revenue Analysis</h3>
+        <p>Compare revenue generated by different hotels.</p>
+
+        <div class="chart-container">
+            <canvas id="reportRevenueChart"></canvas>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h3>Stay Status Analysis</h3>
+        <p>Understand guest stay status distribution.</p>
+
+        <div class="chart-container">
+            <canvas id="reportStayChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+
+            <!-- DASHBOARD -->
+            <section class="dashboard page-section" id="page-dashboard">
+                <div class="dashboard-banner">
+    <div class="banner-content">
+        <h1>Welcome to StayPoint</h1>
+        <p>Your complete hotel performance at a glance.</p>
+    </div>
+</div>
+
+                <div class="section-heading">
+                    <h2>Business Overview</h2>
+                    <p>Here's what's happening with your hotels.</p>
+                </div>
+
+
+                <!-- KPI CARDS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Hotels</p>
+                        <h2 id="totalHotels">--</h2>
+                        <small>Registered hotels</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Guests</p>
+                        <h2 id="totalGuests">--</h2>
+                        <small>Registered guests</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Bookings</p>
+                        <h2 id="totalBookings">--</h2>
+                        <small>Booking records</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Revenue</p>
+                        <h2 id="totalRevenue">--</h2>
+                        <small>Booking revenue</small>
+                    </div>
+
+                </div>
+
+
+                <!-- CHARTS -->
+                <div class="charts-grid">
+
+                    <div class="content-card">
+                        <h3>Booking Channel Analysis</h3>
+                        <canvas id="bookingChart"></canvas>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Hotel Revenue Overview</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT BOOKINGS -->
+                <div class="content-card bookings-section">
+
+                    <h3>Recent Bookings</h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest ID</th>
+                                    <th>Hotel ID</th>
+                                    <th>Channel</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bookingTable">
+                                <tr>
+                                    <td colspan="5">Loading bookings...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

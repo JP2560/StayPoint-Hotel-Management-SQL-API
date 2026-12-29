@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayPoint | Admin Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-image">
+            <div class="overlay">
+                <h1>Welcome to StayPoint</h1>
+                <p>Manage your hotels. Monitor your performance.</p>
+            </div>
+        </div>
+
+        <div class="login-form">
+            <h2>Admin Login</h2>
+            <p class="subtitle">Sign in to access your dashboard</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="username"
+                       placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                       placeholder="Enter password" required>
+
+                <button type="submit" id="loginButton">
+                    Sign In
+                </button>
+
+                <p id="loginMessage"></p>
+            </form>
+
+            <p class="footer-text">© 2026 StayPoint Hotel Management</p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
