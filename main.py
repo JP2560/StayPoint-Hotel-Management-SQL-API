@@ -76,7 +76,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "https://YOUR-CLOUDFLARE-DOMAIN.pages.dev"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -826,8 +827,7 @@ def create_hotel(hotel: HotelCreate):
             detail="Hotel ID already exists or violates a database constraint"
         )
 
-    except mysql.connector.Error as e:
-       print("MYSQL HOTEL INSERT ERROR:", str(e))
+    except mysql.connector.Error as e: 
        raise HTTPException(
         status_code=500,
         detail="Unable to create hotel"

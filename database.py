@@ -10,9 +10,7 @@ def get_connection():
     db_host = os.getenv("MYSQLHOST") or os.getenv("DB_HOST")
     db_port = os.getenv("MYSQLPORT") or os.getenv("DB_PORT", 3306)
 
-    print("DATABASE CHECK:", repr(db_name))
-    print("HOST CHECK:", repr(db_host))
-    print("PORT CHECK:", repr(db_port))
+
 
     connection = mysql.connector.connect(
         host=db_host,
